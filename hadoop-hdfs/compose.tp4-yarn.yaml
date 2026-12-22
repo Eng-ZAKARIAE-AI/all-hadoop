@@ -1,0 +1,69 @@
+x-yarn: &yarn
+  image: apache/hadoop:3.5.0
+  entrypoint: ["/opt/hadoop/bin/yarn"]
+  networks: [hadoop-net]
+  environment:
+    HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+    HADOOP_HOME: /opt/hadoop
+    HADOOP_COMMON_HOME: /opt/hadoop
+    HADOOP_HDFS_HOME: /opt/hadoop
+    HADOOP_YARN_HOME: /opt/hadoop
+    HADOOP_MAPRED_HOME: /opt/hadoop
+
+services:
+  namenode:
+    volumes:
+      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+
+  resourcemanager:
+    <<: *yarn
+    container_name: tp4-resourcemanager
+    hostname: resourcemanager
+    command: ["resourcemanager"]
+    ports: ["127.0.0.1:8088:8088"]
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+
+  nodemanager1:
+    <<: *yarn
+    container_name: tp4-nodemanager1
+    hostname: nodemanager1
+    command: ["nodemanager"]
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./tp4/runtime/nm1/local:/data/yarn/local
+      - ./tp4/runtime/nm1/logs:/data/yarn/logs
+
+  nodemanager2:
+    <<: *yarn
+    container_name: tp4-nodemanager2
+    hostname: nodemanager2
+    command: ["nodemanager"]
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./tp4/runtime/nm2/local:/data/yarn/local
+      - ./tp4/runtime/nm2/logs:/data/yarn/logs
+
+  jobhistory:
+    <<: *yarn
+    profiles: [history]
+    container_name: tp4-jobhistory
+    hostname: jobhistory
+    entrypoint: ["/opt/hadoop/bin/mapred"]
+    command: ["historyserver"]
+    ports: ["127.0.0.1:19888:19888"]
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro

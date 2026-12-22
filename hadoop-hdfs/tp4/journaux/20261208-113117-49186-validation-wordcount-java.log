@@ -1,0 +1,79 @@
+2026-12-08 11:31:45 INFO  DefaultNoHARMFailoverProxyProvider:64 - Connecting to ResourceManager at resourcemanager/172.18.0.2:8032
+2026-12-08 11:31:45 WARN  JobResourceUploader:149 - Hadoop command-line option parsing not performed. Implement the Tool interface and execute your application with ToolRunner to remedy this.
+2026-12-08 11:31:45 INFO  JobResourceUploader:907 - Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1796729414503_0002
+2026-12-08 11:31:45 INFO  FileInputFormat:303 - Total input files to process : 1
+2026-12-08 11:31:46 INFO  JobSubmitter:203 - number of splits:1
+2026-12-08 11:31:46 INFO  JobSubmitter:299 - Submitting tokens for job: job_1796729414503_0002
+2026-12-08 11:31:46 INFO  JobSubmitter:300 - Executing with tokens: []
+2026-12-08 11:31:46 INFO  Configuration:2885 - resource-types.xml not found
+2026-12-08 11:31:46 INFO  ResourceUtils:476 - Unable to find 'resource-types.xml'.
+2026-12-08 11:31:46 INFO  YarnClientImpl:356 - Submitted application application_1796729414503_0002
+2026-12-08 11:31:46 INFO  Job:1681 - The url to track the job: http://resourcemanager:8088/proxy/application_1796729414503_0002/
+2026-12-08 11:31:46 INFO  Job:1726 - Running job: job_1796729414503_0002
+2026-12-08 11:31:52 INFO  Job:1747 - Job job_1796729414503_0002 running in uber mode : false
+2026-12-08 11:31:52 INFO  Job:1754 -  map 0% reduce 0%
+2026-12-08 11:31:56 INFO  Job:1754 -  map 100% reduce 0%
+2026-12-08 11:32:00 INFO  Job:1754 -  map 100% reduce 100%
+2026-12-08 11:32:00 INFO  Job:1765 - Job job_1796729414503_0002 completed successfully
+2026-12-08 11:32:00 INFO  Job:1772 - Counters: 55
+	File System Counters
+		FILE: Number of bytes read=81
+		FILE: Number of bytes written=952426
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=210
+		HDFS: Number of bytes written=37
+		HDFS: Number of read operations=13
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=4
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Killed reduce tasks=1
+		Launched map tasks=1
+		Launched reduce tasks=2
+		Rack-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=2574
+		Total time spent by all reduces in occupied slots (ms)=7310
+		Total time spent by all map tasks (ms)=1287
+		Total time spent by all reduce tasks (ms)=3655
+		Total vcore-milliseconds taken by all map tasks=1287
+		Total vcore-milliseconds taken by all reduce tasks=3655
+		Total megabyte-milliseconds taken by all map tasks=658944
+		Total megabyte-milliseconds taken by all reduce tasks=1871360
+	Map-Reduce Framework
+		Map input records=3
+		Map output records=8
+		Map output bytes=119
+		Map output materialized bytes=81
+		Input split bytes=155
+		Combine input records=8
+		Combine output records=4
+		Reduce input groups=4
+		Reduce shuffle bytes=81
+		Reduce input records=4
+		Reduce output records=4
+		Spilled Records=8
+		Shuffled Maps =2
+		Failed Shuffles=0
+		Merged Map outputs=2
+		GC time elapsed (ms)=74
+		CPU time spent (ms)=1270
+		Physical memory (bytes) snapshot=640155648
+		Virtual memory (bytes) snapshot=6625452032
+		Total committed heap usage (bytes)=371195904
+		Peak Map Physical memory (bytes)=259211264
+		Peak Map Virtual memory (bytes)=2205634560
+		Peak Reduce Physical memory (bytes)=193069056
+		Peak Reduce Virtual memory (bytes)=2209988608
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=55
+	File Output Format Counters 
+		Bytes Written=37

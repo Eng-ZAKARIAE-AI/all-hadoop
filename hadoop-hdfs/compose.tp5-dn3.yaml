@@ -1,0 +1,18 @@
+services:
+  datanode3:
+    image: apache/hadoop:3.5.0
+    container_name: datanode3
+    hostname: datanode3
+    entrypoint: ["/usr/local/bin/dumb-init", "--"]
+    command: ["hdfs", "datanode"]
+    environment:
+      HADOOP_CONF_DIR: /opt/hadoop/etc/hadoop
+    depends_on:
+      - namenode
+    volumes:
+      - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./data/datanode3:/data/hdfs/data
+    networks:
+      - hadoop-net
+    restart: unless-stopped

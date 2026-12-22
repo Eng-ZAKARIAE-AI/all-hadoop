@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- Deux répliques pour chaque bloc HDFS -->
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value>
+    </property>
+
+    <!-- Taille des blocs : 128 Mio -->
+    <property>
+        <name>dfs.blocksize</name>
+        <value>134217728</value>
+    </property>
+
+    <!-- Répertoire des métadonnées du NameNode -->
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///data/hdfs/name</value>
+    </property>
+
+    <!-- Répertoire des blocs des DataNodes -->
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///data/hdfs/data</value>
+    </property>
+
+    <!-- Adresse RPC du NameNode -->
+    <property>
+        <name>dfs.namenode.rpc-address</name>
+        <value>namenode:8020</value>
+    </property>
+
+    <!-- Interface Web du NameNode -->
+    <property>
+        <name>dfs.namenode.http-address</name>
+        <value>0.0.0.0:9870</value>
+    </property>
+
+    <!-- Adresse de transfert des blocs -->
+    <property>
+        <name>dfs.datanode.address</name>
+        <value>0.0.0.0:9866</value>
+    </property>
+
+    <!-- Interface Web des DataNodes -->
+    <property>
+        <name>dfs.datanode.http.address</name>
+        <value>0.0.0.0:9864</value>
+    </property>
+
+</configuration>

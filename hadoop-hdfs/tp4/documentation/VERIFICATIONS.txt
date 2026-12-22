@@ -1,0 +1,49 @@
+RÉVISION DU 1er DÉCEMBRE 2026
+
+PASS : fusion Compose avec le fichier de base reconstitué depuis le TP2.
+Profil extension : 7 services, dont les 3 DataNodes ; profil extension + history : 8 services.
+Montages persistants HDFS conservés ; port JobHistory web publié sur 127.0.0.1:19888.
+Validation par Docker Compose v2.39.4 config ; aucun moteur Docker disponible pour un démarrage ici.
+PASS : compilation des trois sources, source/target 17, compilateur Java 21.
+PASS : ventes, quatre combinaisons (1/2 reducers, true/false), petit jeu, Hadoop 3.5.0 mode local Java 21.
+Résultats exacts identiques au fichier attendus/validation/ventes.tsv ; 1 ou 2 fichiers part-r selon l’option.
+Les méthodes Mapper/Reducer sont inchangées ; seule la configuration du Driver des ventes a évolué.
+Syntaxe Bash vérifiée. Les étapes de démarrage, dépendances Java 17, shuffle, HDFS et YARN doivent être vérifiées sur la VM.
+
+HISTORIQUE DES TESTS DE LA VERSION PRÉCÉDENTE (avant modification du Driver)
+
+VERIFICATIONS DU PACK TP4 — 29 novembre 2026
+
+Les programmes sont ceux du TP4 Word. API Hadoop 3.5.0 ; classes Java ciblant Java 17.
+Tests exécutés en mode local Hadoop, sans cluster Docker/YARN.
+
+wordcount-hadoop : PASS — sortie complète identique au résultat attendu.
+  Map input records=300000
+  Map output records=800000
+  Reduce input groups=4
+
+wordcount-java : PASS — sortie complète identique au résultat attendu.
+  Map input records=300000
+  Map output records=800000
+  Reduce input groups=4
+
+ventes : PASS — sortie complète identique au résultat attendu.
+  Map input records=1100000
+  Map output records=900000
+  Reduce input groups=5
+  RETENUES=900000
+  ANNULEES=100000
+  INVALIDES=100000
+
+transactions : PASS — sortie complète identique au résultat attendu.
+  Map input records=1200000
+  Map output records=1000000
+  Reduce input groups=5
+  RETENUES=1000000
+  REJETEES=100000
+  INVALIDES=100000
+
+Syntaxe Bash des deux scripts : bash -n réussi.
+Les codes du pack sont identiques aux sources incluses dans le Word.
+Les tests des petits jeux du Word ont également réussi lors de la préparation du TP.
+Les scripts Docker et la configuration YARN restent à valider sur le cluster des étudiants.

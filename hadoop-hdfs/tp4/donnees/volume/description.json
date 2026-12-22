@@ -1,0 +1,76 @@
+{
+  "nature": "synthetique",
+  "cycles": 100000,
+  "parties": 4,
+  "fichiers": [
+    {
+      "chemin": "ventes/part-000.txt",
+      "octets": 15600000
+    },
+    {
+      "chemin": "ventes/part-001.txt",
+      "octets": 15600000
+    },
+    {
+      "chemin": "ventes/part-002.txt",
+      "octets": 15600000
+    },
+    {
+      "chemin": "ventes/part-003.txt",
+      "octets": 15600000
+    },
+    {
+      "chemin": "transactions/part-000.txt",
+      "octets": 16550000
+    },
+    {
+      "chemin": "transactions/part-001.txt",
+      "octets": 16550000
+    },
+    {
+      "chemin": "transactions/part-002.txt",
+      "octets": 16550000
+    },
+    {
+      "chemin": "transactions/part-003.txt",
+      "octets": 16550000
+    },
+    {
+      "chemin": "wordcount/part-000.txt",
+      "octets": 1375000
+    },
+    {
+      "chemin": "wordcount/part-001.txt",
+      "octets": 1375000
+    },
+    {
+      "chemin": "wordcount/part-002.txt",
+      "octets": 1375000
+    },
+    {
+      "chemin": "wordcount/part-003.txt",
+      "octets": 1375000
+    }
+  ],
+  "compteurs": {
+    "wordcount": {
+      "Map input records": 300000,
+      "Map output records": 800000,
+      "Reduce input groups": 4
+    },
+    "ventes": {
+      "Map input records": 1100000,
+      "RETENUES": 900000,
+      "ANNULEES": 100000,
+      "INVALIDES": 100000,
+      "Reduce input groups": 5
+    },
+    "transactions": {
+      "Map input records": 1200000,
+      "RETENUES": 1000000,
+      "REJETEES": 100000,
+      "INVALIDES": 100000,
+      "Reduce input groups": 5
+    }
+  }
+}

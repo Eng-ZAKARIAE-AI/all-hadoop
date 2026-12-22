@@ -1,0 +1,47 @@
+services:
+  namenode:
+    image: tp2-hadoop:3.5.0
+    container_name: tp2-namenode
+    hostname: namenode
+    user: hadoop
+    command: ["namenode"]
+    ports:
+      - "9870:9870"
+      - "8020:8020"
+    volumes:
+      - ./config:/opt/hadoop/etc/hadoop:ro
+      - ./data/namenode_name:/data/hdfs/name
+    networks:
+      - hdfs-net
+
+  datanode1:
+    image: tp2-hadoop:3.5.0
+    container_name: tp2-datanode1
+    hostname: datanode1
+    user: hadoop
+    command: ["datanode"]
+    depends_on:
+      - namenode
+    volumes:
+      - ./config:/opt/hadoop/etc/hadoop:ro
+      - ./data/datanode1:/data/hdfs/data
+    networks:
+      - hdfs-net
+
+  datanode2:
+    image: tp2-hadoop:3.5.0
+    container_name: tp2-datanode2
+    hostname: datanode2
+    user: hadoop
+    command: ["datanode"]
+    depends_on:
+      - namenode
+    volumes:
+      - ./config:/opt/hadoop/etc/hadoop:ro
+      - ./data/datanode2:/data/hdfs/data
+    networks:
+      - hdfs-net
+
+networks:
+  hdfs-net:
+    driver: bridge

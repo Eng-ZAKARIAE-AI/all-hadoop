@@ -1,0 +1,77 @@
+services:
+  tp-hive-postgres:
+    image: postgres:16
+    container_name: tp-hive-postgres
+    hostname: tp-hive-postgres
+    environment:
+      POSTGRES_DB: metastore_db
+      POSTGRES_USER: hive
+      POSTGRES_PASSWORD: hivepass
+    volumes:
+      - hive-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hive -d metastore_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - hadoop-net
+    restart: unless-stopped
+
+  tp-hive-metastore:
+    image: apache/hive:4.1.0
+    container_name: tp-hive-metastore
+    hostname: tp-hive-metastore
+    command: ["hive", "--service", "metastore"]
+    depends_on:
+      tp-hive-postgres:
+        condition: service_healthy
+    environment:
+      SERVICE_NAME: metastore
+      DB_DRIVER: postgres
+      HIVE_CONF_DIR: /opt/hive/conf
+      HADOOP_CONF_DIR: /opt/hive/conf
+      TEZ_CONF_DIR: /opt/hive/conf
+      HIVE_PID_DIR: /tmp
+      IS_RESUME: "true"
+    volumes:
+      - ./hive/conf:/opt/hive/conf
+      - ./hive/lib/postgresql-42.7.8.jar:/opt/hive/lib/postgresql-42.7.8.jar:ro
+    ports:
+      - "9083:9083"
+    networks:
+      - hadoop-net
+    restart: unless-stopped
+
+  tp-hiveserver2:
+    image: apache/hive:4.1.0
+    container_name: tp-hiveserver2
+    hostname: tp-hiveserver2
+    command: ["hive", "--service", "hiveserver2"]
+    depends_on:
+      - tp-hive-metastore
+    environment:
+      SERVICE_NAME: hiveserver2
+      IS_RESUME: "true"
+      HIVE_CONF_DIR: /opt/hive/conf
+      HADOOP_CONF_DIR: /opt/hive/conf
+      TEZ_CONF_DIR: /opt/hive/conf
+      HIVE_PID_DIR: /tmp
+    ports:
+      - "127.0.0.1:10000:10000"
+      - "127.0.0.1:10002:10002"
+    volumes:
+      - ./hive/conf:/opt/hive/conf
+      - ./hive/lib/postgresql-42.7.8.jar:/opt/hive/lib/postgresql-42.7.8.jar:ro
+      - ../tp-hive:/work
+    networks:
+      - hadoop-net
+    restart: unless-stopped
+
+volumes:
+  hive-postgres-data:
+
+networks:
+  hadoop-net:
+    external: true
+    name: hadoop-hdfs_hadoop-net
