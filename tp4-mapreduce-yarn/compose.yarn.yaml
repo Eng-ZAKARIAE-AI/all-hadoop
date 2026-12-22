@@ -13,8 +13,8 @@ x-yarn: &yarn
 services:
   namenode:
     volumes:
-      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
-      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
 
   resourcemanager:
     <<: *yarn
@@ -25,8 +25,8 @@ services:
     volumes:
       - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
-      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
-      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
 
   nodemanager1:
     <<: *yarn
@@ -36,10 +36,10 @@ services:
     volumes:
       - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
-      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
-      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
-      - ./tp4/runtime/nm1/local:/data/yarn/local
-      - ./tp4/runtime/nm1/logs:/data/yarn/logs
+      - ../tp4-mapreduce-yarn/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ../tp4-mapreduce-yarn/runtime/nm1/local:/data/yarn/local
+      - ../tp4-mapreduce-yarn/runtime/nm1/logs:/data/yarn/logs
 
   nodemanager2:
     <<: *yarn
@@ -49,10 +49,10 @@ services:
     volumes:
       - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
-      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
-      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
-      - ./tp4/runtime/nm2/local:/data/yarn/local
-      - ./tp4/runtime/nm2/logs:/data/yarn/logs
+      - ../tp4-mapreduce-yarn/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ../tp4-mapreduce-yarn/runtime/nm2/local:/data/yarn/local
+      - ../tp4-mapreduce-yarn/runtime/nm2/logs:/data/yarn/logs
 
   jobhistory:
     <<: *yarn
@@ -65,5 +65,5 @@ services:
     volumes:
       - ./config/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
       - ./config/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
-      - ./tp4/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
-      - ./tp4/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ../tp4-mapreduce-yarn/config/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro

@@ -35,8 +35,8 @@ services:
       HIVE_PID_DIR: /tmp
       IS_RESUME: "true"
     volumes:
-      - ./hive/conf:/opt/hive/conf
-      - ./hive/lib/postgresql-42.7.8.jar:/opt/hive/lib/postgresql-42.7.8.jar:ro
+      - ../tp5-hive/hive/conf:/opt/hive/conf
+      - ../tp5-hive/hive/lib/postgresql-42.7.8.jar:/opt/hive/lib/postgresql-42.7.8.jar:ro
     ports:
       - "9083:9083"
     networks:
@@ -61,9 +61,9 @@ services:
       - "127.0.0.1:10000:10000"
       - "127.0.0.1:10002:10002"
     volumes:
-      - ./hive/conf:/opt/hive/conf
-      - ./hive/lib/postgresql-42.7.8.jar:/opt/hive/lib/postgresql-42.7.8.jar:ro
-      - ../tp-hive:/work
+      - ../tp5-hive/hive/conf:/opt/hive/conf
+      - ../tp5-hive/hive/lib/postgresql-42.7.8.jar:/opt/hive/lib/postgresql-42.7.8.jar:ro
+      - ../tp5-hive/data:/work
     networks:
       - hadoop-net
     restart: unless-stopped
@@ -74,4 +74,4 @@ volumes:
 networks:
   hadoop-net:
     external: true
-    name: hadoop-hdfs_hadoop-net
+    name: hadoop-cluster_hadoop-net

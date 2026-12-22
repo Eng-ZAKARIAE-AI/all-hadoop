@@ -1,2 +1,0 @@
-Bonjour Hadoop HDFS
-Cluster avec un NameNode et deux DataNodes
