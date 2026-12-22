@@ -1,3 +1,15 @@
+MOVIELENS 1M — DONNÉES DU TP6
+=============================
+
+Les fichiers ratings.dat, movies.dat et users.dat de ce dossier sont utilisés
+dans le cas MovieLens du TP6. Ils sont fournis au format original MovieLens;
+les commandes de préparation TSV et de chargement dans Hive sont documentées
+dans ../README.md.
+
+Consulter les conditions d'utilisation ci-dessous avant d'utiliser ou de
+redistribuer les données. Ne pas redistribuer le jeu sans autorisation
+distincte.
+
 SUMMARY
 ================================================================================
 
