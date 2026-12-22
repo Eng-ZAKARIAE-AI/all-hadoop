@@ -1,0 +1,69 @@
+TP6 — Apache Hive — Jeux de données
+===================================
+
+1. Cas bancaire guidé
+---------------------
+Les fichiers ont été produits en exécutant exactement le programme
+Python de la section 3.3 du TP6 Apache Hive enrichi (random.seed(42)).
+Ce sont des données synthétiques, sans informations bancaires réelles.
+
+clients.csv : 10 000 lignes, 4 colonnes, sans en-tête.
+  id_client,nom,ville,segment
+transactions.csv : 1 000 000 lignes, 7 colonnes, sans en-tête.
+  id_transaction,id_client,date_transaction,type_transaction,montant,canal,statut
+Encodage UTF-8 ; séparateur virgule ; décimales avec un point ; montants en DH.
+Période : du 01/01/2026 au 31/03/2026 inclus.
+Le fichier generate_data.py est le programme original du TP, fourni pour
+reproduire les données si nécessaire. Les CSV sont déjà prêts à utiliser.
+
+2. Mise en place
+----------------
+Extraire l'archive dans ~/bigdata/tp-hive (terminal Linux, WSL2 ou macOS).
+Si le client Hadoop est local, exécuter les commandes suivantes depuis ce dossier.
+Si le client Hadoop fonctionne dans Docker, rendre ce dossier accessible au
+conteneur utilisé dans votre TP (montage partagé /work ou docker cp), puis
+exécuter les mêmes commandes depuis le dossier contenant les fichiers.
+
+  cd ~/bigdata/tp-hive
+  wc -l clients.csv transactions.csv
+  hdfs dfs -mkdir -p /tmp/tp_hive/raw/transactions
+  hdfs dfs -mkdir -p /tmp/tp_hive/staging
+  hdfs dfs -put transactions.csv /tmp/tp_hive/raw/transactions/
+  hdfs dfs -put clients.csv /tmp/tp_hive/staging/
+  hdfs dfs -ls -R /tmp/tp_hive
+
+Exécuter ensuite le TP à partir de la section 3.4.2 (étape 2).
+Les commandes supposent une première exécution dans un environnement isolé
+et des droits HDFS appropriés. Si les fichiers existent déjà, ne pas les
+charger une seconde fois sans vérifier leur contenu et les tables existantes.
+LOAD DATA INPATH de l'étape 6 déplace normalement clients.csv depuis staging.
+
+3. Vérifications
+----------------
+  clients.csv      : 10 000
+  transactions.csv : 1 000 000
+  Identifiants clients uniques : 10 000
+  Identifiants transactions uniques : 1 000 000
+  Toutes les transactions référencent un client existant.
+  Les trois mois, quatre types et quatre canaux sont représentés.
+
+Les tables ORC, Parquet, partitionnées, bucketisées, triées et complexes sont
+créées par les étudiants avec les requêtes du TP, et ne sont pas fournies.
+Le petit fichier TSV de la manipulation 3.9.4 est créé par la commande printf
+figurant dans le TP. Aucun autre jeu de données bancaire n'est requis.
+
+4. Cas MovieLens — exercice autonome
+-----------------------------------
+Utiliser le jeu réel MovieLens 1M de GroupLens, conformément au TP.
+Il n'est pas inclus dans cette archive de données synthétiques.
+Page officielle : https://grouplens.org/datasets/movielens/1m/
+Télécharger depuis le terminal, dans un dossier distinct :
+
+  mkdir -p ~/bigdata/tp-hive/movielens
+  cd ~/bigdata/tp-hive/movielens
+  curl -fLO https://files.grouplens.org/datasets/movielens/ml-1m.zip
+  unzip ml-1m.zip
+
+Consulter les conditions d'utilisation et le README du jeu de données.
+Les fichiers ratings.dat, movies.dat et users.dat sont à préparer par les
+étudiants, conformément à l'exercice. Aucune solution HiveQL n'est fournie.
